@@ -1,92 +1,110 @@
-# Sweden Legal Research MCP Server (`se-legal-mcp`)
+[← All JurisAtlas Jurisdictions](https://github.com/jurisatlas) · [Unified Multi-Country Installer](https://github.com/jurisatlas/cli) · [Interactive Setup Guide](https://jurisatlas.github.io)
 
-**[Svenska](#lang-sv) | [English Documentation](#english-documentation)**
+**Languages:** **English** | [Svenska](docs/README.sv.md)
 
----
+# Sweden Official Legal Research for Your AI Assistant (`se-legal-mcp`)
 
-<a id="lang-sv"></a>
-## Rättslig MCP-server för lagstiftning och rättspraxis (`se-legal-mcp`) — Svenska
+Connect your desktop AI assistant directly to official **Sweden (SE)** legislation, official gazettes, and multi-tier court decisions (First Instance, Courts of Appeal (Hovrätter & Kammarrätter), and Supreme / Constitutional courts) with honest citation verification and full HTML/PDF text extraction.
 
-### Om detta arkiv
-
-Detta arkiv innehåller en Model Context Protocol (MCP) server som ansluter din AI-applikation (Claude Desktop, Cursor, Windsurf, VS Code / Copilot, Cline eller Antigravity) direkt till officiella författningssamlingar och rättsfallsdatabaser för **Sweden** (första instans, hovrätter/kammarrätter samt högsta domstolar).
-
-### Installation (Val av AI-applikation)
-
-1. **Ladda ner:** Klicka på **`<> Code` -> `Download ZIP`** uppe till höger och packa upp mappen på din dator.
-2. **Starta installationsguiden:** Dubbelklicka på **`Click_Here_To_Install_Windows.bat`** (Windows) eller **`Click_Here_To_Install_Mac.command`** (macOS).
-3. **Välj AI-klient:** Markera de AI-program du använder (Claude, Cursor, Windsurf, VS Code, Antigravity), klicka på installera och starta om din AI-applikation.
-
-**Säkerhetsinformation:** Installationsprogrammet arbetar i skrivskyddat läge (read-only) och läser eller ändrar inga personliga filer på din dator.
-
-### Domstolshierarki och officiella källor
-
-| Instans | Domstolar som omfattas |
-|:---|:---|
-| **1:a instans (Underrätter)** | 48 Tingsrätter (District Courts), 12 Förvaltningsrätter (Administrative Courts) & Mark- och miljödomstolar |
-| **2:a instans (Överrätter / Appellationsdomstolar)** | 6 Hovrätter (Svea, Göta, Skåne och Blekinge, Västra Sverige, Nedre Norrland, Övre Norrland) & 4 Kammarrätter (Stockholm, Göteborg, Sundsvall, Jönköping) |
-| **Högsta instans (Högsta domstolar)** | Högsta domstolen (HD), Högsta förvaltningsdomstolen (HFD), Arbetsdomstolen & Mark- och miljööverdomstolen |
-
-- **Riksdagen Open Data JSON API (data.riksdagen.se - Svensk författningssamling SFS):** [https://www.riksdagen.se](https://www.riksdagen.se) (`riksdagen.se`, `lagrummet.se`, `regeringen.se`)
-- **Domstolsverket Vägledande avgöranden (rattspraxis.etjanst.domstol.se — HD, HFD, Hovrätter & Kammarrätter):** [https://rattspraxis.etjanst.domstol.se](https://rattspraxis.etjanst.domstol.se) (`domstol.se`, `hogstadomstolen.se`, `lagrummet.se`)
+**Free & Open Source (MIT)** · **Read-Only Official Portals** · **Zero API Keys** · **Never Touches Personal Files** · **1-Click Uninstall**
 
 ---
 
-<a id="english-documentation"></a>
-## English Documentation
+## Easy Setup for Lawyers & Researchers (No Coding, No ZIP Needed)
 
-Model Context Protocol (MCP) server providing live, read-only access to **Sweden (SE)** legislation, official gazettes, multi-tier judicial decisions (First Instance, Regional/Cantonal/Appellate, and Supreme/Constitutional courts, including HTML and PDF full-text extraction), and statutory citation verification across all major AI clients (**ChatGPT Desktop, OpenAI Codex CLI, Claude Desktop, Claude Code CLI, Cursor, Windsurf, VS Code / GitHub Copilot / Cline / Roo Code, Google Antigravity / Gemini CLI, Perplexity, and Continue.dev**).
+> [!TIP]
+> **1-File Auto-Downloading Installer:** Download just the single installer file below and double-click it — **no ZIP extraction needed**. It automatically fetches the latest `se-legal-mcp` files from GitHub in the background, installs persistently into your local app folder, and opens the visual setup window.
+> - **Windows:** Download **[`Click_Here_To_Install_Windows.bat`](https://github.com/jurisatlas/se-legal-mcp/raw/main/Click_Here_To_Install_Windows.bat)** and double-click it.
+> - **macOS:** Download **[`Click_Here_To_Install_Mac.command`](https://github.com/jurisatlas/se-legal-mcp/raw/main/Click_Here_To_Install_Mac.command)** and double-click it.
+> - *Prefer an offline full archive?* You can also download the optional complete ZIP via **`<> Code` → `Download ZIP`** or **[Releases](https://github.com/jurisatlas/se-legal-mcp/releases)** — the launcher works both standalone and inside an extracted folder.
+> - *Want multiple countries or a 1-click Claude Desktop `.mcpb` bundle?* Use the **[Unified Multi-Country Installer (`jurisatlas/cli`)](https://github.com/jurisatlas/cli)**, **[Unified Server (`jurisatlas-mcp`)](https://github.com/jurisatlas/jurisatlas-mcp)**, or **[jurisatlas.github.io](https://jurisatlas.github.io)**.
+
+1. **Download 1 File:** Click the Windows (`.bat`) or macOS (`.command`) link above (or download the optional full ZIP).
+2. **Double-Click to Launch:** The self-bootstrapping launcher fetches all required `se-legal-mcp` files automatically from GitHub in the background and opens the visual setup window.
+3. **Connect & Restart:** Review your **auto-detected AI apps**, click **Install to Selected AI Clients**, and restart your AI app. The server installs persistently to `%LOCALAPPDATA%\JurisAtlas\se-legal-mcp` (Windows) or `~/.jurisatlas/se-legal-mcp` (macOS), so you can delete the downloaded file afterward.
+
+**Supported AI Applications:**
+- **Auto-configured locally:** Claude Desktop & Claude Code CLI, Cursor, VS Code (GitHub Copilot / Cline / Roo Code), Windsurf, Google Antigravity & Gemini CLI, LM Studio, OpenAI Codex CLI, and Continue.dev.
+- **ChatGPT Desktop / Web & Claude Web:** Connect via a live HTTPS MCP URL (`--transport streamable-http`, see below).
+
+### How to Connect via MCP Link / JSON
+
+- **1-Click App Deep Links & Claude `.mcpb`:** Open **[jurisatlas.github.io](https://jurisatlas.github.io)** for 1-click **Cursor** (`cursor://...`) and **VS Code** (`vscode:mcp/...`) install buttons and the drag-and-drop **Claude Desktop `.mcpb`** bundle.
+- **Direct Local MCP JSON (No Git Required):** Open the Developer Reference below and paste the `uvx` JSON block into your AI app's MCP settings (`mcpServers` for Claude / Cursor / Windsurf / Antigravity / LM Studio, or `"servers"` + `"type": "stdio"` for VS Code).
+- **Live Pasteable HTTPS MCP URL (`https://.../mcp`):** For ChatGPT Desktop/Web or Claude Web Connectors, run `se-legal-mcp --transport streamable-http --host 0.0.0.0 --port 8000` (or deploy the unified **[`jurisatlas-mcp`](https://github.com/jurisatlas/jurisatlas-mcp)** with 1 click on FastMCP Cloud or Render) and paste your `https://.../mcp` endpoint URL.
+
+<details>
+<summary><b>Seeing a Windows SmartScreen or macOS Gatekeeper security popup? (Normal & Safe)</b></summary>
+
+- **Windows (Microsoft Defender SmartScreen):** Click **More info** → **Run anyway**.
+- **macOS (Gatekeeper / macOS Sequoia):** Open **System Settings → Privacy & Security**, scroll down to the blocked file notice, and click **Open Anyway**.
+- **Why does this appear?** Community open-source scripts without a paid commercial code-signing certificate trigger the default OS warning. Every line of installer and server code in this repository is publicly readable.
+
+</details>
+
+**Safety & 1-Click Uninstall:** Runs strictly read-only against public official legal portals and never accesses your documents, emails, or browser data. Before editing any AI config file, the installer creates a timestamped backup and writes atomically. To remove everything cleanly at any time, reopen the same visual installer and click **Uninstall / Remove**.
 
 ---
 
-### Interactive Desktop Setup (Select Your AI Assistant)
+## Try It Right Away: 3 Copy-Paste Starter Prompts
 
-This package includes a graphical installer for legal practitioners and non-technical users that lets you select which AI application(s) you use:
-
-1. **Download:** Click **`<> Code`** at the top right of this repository, select **`Download ZIP`**, and extract the folder to your computer.
-2. **Run the Setup Utility:**
-   - **Windows:** Double-click `Click_Here_To_Install_Windows.bat`
-   - **macOS:** Double-click `Click_Here_To_Install_Mac.command`
-3. **Select Your AI Client(s) & Connect:** Check the box(es) for the AI assistant(s) installed on your computer (**ChatGPT Desktop & OpenAI Codex CLI**, **Claude Desktop & Claude Code CLI**, **Cursor**, **Windsurf**, **VS Code / GitHub Copilot / Cline / Roo Code**, **Google Antigravity / Gemini CLI**, or **Perplexity / Continue.dev**), click **Install to Selected AI Clients**, and restart your selected AI application.
-
-**System Integrity Note:** The setup utility operates strictly in read-only mode with respect to your personal files and documents. It installs an isolated Python runtime inside the extracted folder and registers the server entry only in the AI client configuration files you select.
+1. **Citation Verification:**
+   > Verify `NJA 2024 s. 10 or SFS 2024:12` in official Sweden registries, report whether it is a `VERIFIED_OFFICIAL_RECORD` or `UNCONFIRMED_WEB_MATCH`, and summarize the key holding or statutory rule with official links.
+2. **Statute & Precedent Research:**
+   > Research controlling Sweden legislation and recent appellate/supreme court decisions on commercial contract termination, citing only verified official sources with clickable URLs.
+3. **Court Hierarchy & Appeal Path:**
+   > Map the 3-tier court hierarchy in Sweden (First Instance → Courts of Appeal (Hovrätter & Kammarrätter) → Supreme / Constitutional) for an administrative dispute and retrieve recent decisions from the appellate tier.
 
 ---
 
-### Multi-Tier Judicial Hierarchy & Live Indexed National Archives
-
-This server performs live queries across the full judicial hierarchy and official legal archives of **Sweden**, extracting full text from both HTML pages and official court/gazette PDF judgments:
+## Covered Courts & Official Portals
 
 | Judicial Tier | Covered Courts & Tribunals |
 |:---|:---|
 | **Tier 1 — First Instance** | 48 Tingsrätter (District Courts), 12 Förvaltningsrätter (Administrative Courts) & Mark- och miljödomstolar |
-| **Tier 2 — Regional / Cantonal / Appellate** | 6 Hovrätter (Svea, Göta, Skåne och Blekinge, Västra Sverige, Nedre Norrland, Övre Norrland) & 4 Kammarrätter (Stockholm, Göteborg, Sundsvall, Jönköping) |
+| **Tier 2 — Courts of Appeal (Hovrätter & Kammarrätter)** | 6 Hovrätter (Svea, Göta, Skåne och Blekinge, Västra Sverige, Nedre Norrland, Övre Norrland) & 4 Kammarrätter (Stockholm, Göteborg, Sundsvall, Jönköping) |
 | **Tier 3 — Supreme & Constitutional** | Högsta domstolen (HD), Högsta förvaltningsdomstolen (HFD), Arbetsdomstolen & Mark- och miljööverdomstolen |
 
-#### Official Portals & Live Indexed Domains
-
-- **National Legislation & Official Gazette:** Riksdagen Open Data JSON API (data.riksdagen.se - Svensk författningssamling SFS) — [https://www.riksdagen.se](https://www.riksdagen.se)
-  - *Indexed Legislation Domains:* `riksdagen.se`, `lagrummet.se`, `regeringen.se`
-- **Court Decisions & Jurisprudence Archives:** Domstolsverket Vägledande avgöranden (rattspraxis.etjanst.domstol.se — HD, HFD, Hovrätter & Kammarrätter) — [https://rattspraxis.etjanst.domstol.se](https://rattspraxis.etjanst.domstol.se)
-  - *Indexed Judicial & Open Case Law Domains:* `domstol.se`, `hogstadomstolen.se`, `lagrummet.se`
-
----
-
-### Available MCP Tools
-
-| Tool | Description |
-|:---|:---|
-| `search_legislation` | Searches enacted statutes, codes, decrees, and official gazette publications in Sweden. |
-| `search_case_law` | Searches national jurisprudence and open judicial archives for Sweden. |
-| `search_tiered_court_decisions` | Filters case law specifically by judicial instance (`first_instance`, `appellate_regional`, `supreme_constitutional`) or specific regional/cantonal/district court. |
-| `list_court_hierarchy` | Returns the complete 3-tier court structure and supported regional court filters for Sweden. |
-| `get_legal_document_markdown` | Retrieves full statutory or judicial texts (both HTML and official `.pdf` court judgments) and converts them into clean Markdown. |
-| `verify_citation` | Validates statutory and case law citations against official registries. |
+- **Official Legislation & Gazette:** Riksdagen Open Data JSON API (data.riksdagen.se - Svensk författningssamling SFS) — [https://www.riksdagen.se](https://www.riksdagen.se) (`riksdagen.se`, `lagrummet.se`, `regeringen.se`)
+- **Court Decisions & Jurisprudence:** Domstolsverket Vägledande avgöranden (rattspraxis.etjanst.domstol.se — HD, HFD, Hovrätter & Kammarrätter) — [https://rattspraxis.etjanst.domstol.se](https://rattspraxis.etjanst.domstol.se) (`domstol.se`, `hogstadomstolen.se`, `lagrummet.se`)
 
 ---
 
 <details>
-<summary><b>Manual Configuration for Developers (Optional)</b></summary>
+<summary><b>Developer & Technical Reference (6 MCP Tools, 3 Prompts, uvx, Manual JSON & Streamable HTTP)</b></summary>
+
+### Standardized MCP Tools (6 Tools)
+
+| Tool | Description |
+|:---|:---|
+| `search_legislation` | Searches enacted statutes, codes, regulations, and official gazettes in Sweden. Returns `source_tier` (`official_registry_api` vs `web_search_fallback`) and structured `warnings`. |
+| `search_case_law` | Searches national jurisprudence and judicial archives for Sweden, tagging official API vs web fallback hits. |
+| `search_tiered_court_decisions` | Filters case law by judicial instance (`first_instance`, `appellate_regional` — Courts of Appeal (Hovrätter & Kammarrätter), `supreme_constitutional`) or a sub-portal key. |
+| `list_court_hierarchy` | Returns the complete 3-tier court structure and official sub-portal keys for Sweden. |
+| `get_legal_document_markdown` | Fetches full statutory or judgment text (HTML or `.pdf`) and converts it to clean paginated Markdown. |
+| `verify_citation` | Verifies legal citations against live sources, returning `VERIFIED_OFFICIAL_RECORD` only for official registry API hits, `UNCONFIRMED_WEB_MATCH` for web fallback hits, or `NOT_FOUND`. |
+
+### Built-in MCP Prompts (3 Native Prompts)
+
+- `verify_citations_in_draft` — Extract and audit every Sweden citation in a legal brief, memo, or contract.
+- `research_statute_and_precedent` — Research controlling statutes and multi-tier case law for a legal issue.
+- `map_court_hierarchy` — Map the 3-tier court escalation path and locate appellate decisions.
+
+### Run Directly with `uvx` (No Git Required)
+
+```bash
+uvx --from https://github.com/jurisatlas/se-legal-mcp/archive/refs/heads/main.zip se-legal-mcp
+```
+
+### Remote HTTPS / Streamable HTTP Mode (ChatGPT Desktop / Web & Claude Web)
+
+```bash
+uvx --from https://github.com/jurisatlas/se-legal-mcp/archive/refs/heads/main.zip se-legal-mcp --transport streamable-http --host 127.0.0.1 --port 8000
+```
+
+### Manual JSON Configuration
+
+**Claude Desktop / Cursor / Windsurf / Antigravity / LM Studio (`mcpServers`):**
 
 ```json
 {
@@ -97,9 +115,38 @@ This server performs live queries across the full judicial hierarchy and officia
         "--from",
         "https://github.com/jurisatlas/se-legal-mcp/archive/refs/heads/main.zip",
         "se-legal-mcp"
-      ]
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
     }
   }
 }
 ```
+
+**VS Code (`Code/User/mcp.json` — uses `"servers"` + `"type": "stdio"`):**
+
+```json
+{
+  "servers": {
+    "se-legal-mcp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "https://github.com/jurisatlas/se-legal-mcp/archive/refs/heads/main.zip",
+        "se-legal-mcp"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
+```
+
 </details>
+
+---
+
+> **Not Legal Advice:** JurisAtlas is an open-source legal research aid, not legal advice. Always verify statutes and judgments against official gazettes and court registries before relying on them in legal work. Only `VERIFIED_OFFICIAL_RECORD` results come from structured official APIs; `UNCONFIRMED_WEB_MATCH` results come from indexed web search fallback and require manual verification. Released under the [MIT License](LICENSE).
